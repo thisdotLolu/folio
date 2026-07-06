@@ -343,7 +343,7 @@ export const devProjects:DevProject[] = [
       shortDescription:'Event Management Mobile Application',
       longDescription:'Vently is a mobile application that allows users to discover, create, and manage events seamlessly. The app provides features such as event creation, ticketing, social sharing, and real-time updates to enhance the event experience for both organizers and attendees.',
       toolsUsed:'Figma',
-      caseStudyLink:'',
+      caseStudyLink:'https://www.figma.com/design/Mse1Hs67l4KUN6UaeSQzCf/testing?node-id=0-1&t=j0lCKEyMEj4nam2c-1',
       images: [
         '/projects/vently7.png',
         '/projects/vently1.png',
