@@ -408,7 +408,7 @@ export const devProjects:DevProject[] = [
       shortDescription:'CRM web platform for cleaning service operations.',
       toolsUsed:'Figma',
       longDescription:'Redesign of ScheduleDrop – a CRM web platform for cleaning service operations.',
-      caseStudyLink:'https://loludavid.notion.site/Full-Case-Study-1cb0d58b34778031b06ac9d1da349c3c',
+      caseStudyLink:'https://www.figma.com/design/IqQhyTvjJ1Ag6cGSbS1F6d/schedule-drop-redesign?node-id=0-1&t=p2SKYLXjPh6N7XbE-1',
       images: [
         '/projects/schedule-dash1.png',
         '/projects/schedule-dash2.png',
