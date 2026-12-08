@@ -14,7 +14,7 @@
   </p>
   <div class="flex flex-col gap-[5px]">
 
-    {#each devProjects.slice(10) as {img,title,name}, index}
+    {#each devProjects.slice(9) as {img,title,name}, index}
       <a href="/projects/{name}?tab={activeTab}"
         class="w-full gap-[10px] flex items-center justify-start text-[.8rem] md:text-[1rem]"
       >
