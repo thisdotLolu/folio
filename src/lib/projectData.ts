@@ -92,6 +92,18 @@ export const devProjects:DevProject[] = [
           '/projects/lwa2.webp'
         ]
     },
+   {
+      name:"verus",
+      img: '/covers/verus.png',
+      title: 'Verus Mobile',
+      link: 'https://github.com/VerusCoin/Verus-Mobile',
+      shortDescription: 'Contribution to mobile app features',
+      longDescription: 'Added features such as balance visibility toggle, coin tickers on chain list, light and dark mode toggle, send transaction process etc to the existing mobile app',
+      tag: 'Development',
+      role:'Mobile Engineer',
+      toolsUsed:'React Native, Redux',
+      images: []
+    },
     {
         name:'glfzy',
         img: '/covers/glfzy-min.png',
@@ -216,18 +228,6 @@ export const devProjects:DevProject[] = [
         '/projects/svelte-musicl7.png',
         '/projects/svelte-musicl8.png',
       ]
-    },
-      {
-      name:"verus",
-      img: '/covers/verus.png',
-      title: 'Verus Mobile',
-      link: 'https://github.com/VerusCoin/Verus-Mobile',
-      shortDescription: 'Contribution to mobile app features',
-      longDescription: 'Added features such as balance visibility toggle, coin tickers on chain list, light and dark mode toggle, send transaction process etc to the existing mobile app',
-      tag: 'Development',
-      role:'Mobile Engineer',
-      toolsUsed:'React Native, Redux',
-      images: []
     },
     {
       name:'learniverse',   
