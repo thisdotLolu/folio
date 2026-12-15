@@ -34,49 +34,49 @@ const links = [
           <span class='bg-green-500 h-[5px] w-[5px] rounded-[100%]'></span>
           Always online ;)
         </div>
-        <span 
-        style="animation: fadeInUp 0.6s ease-out forwards; animation-delay: {1 * 0.2}s; opacity: 0; transform: translateY(10px);"
-        class='animation: fadeInUp font-regular md:tracking-[-3px] leading-[55px] tracking-tighter text-[2.4rem] md:text-[2.7rem] font-fraunces font-light'>Hi there,  <span class='text-[#838486]'>I'm Lolu.</span></span>
+        <span
+        style="--d: 0.2s"
+        class='reveal font-regular md:tracking-[-3px] leading-[55px] tracking-tighter text-[2.4rem] md:text-[2.7rem] font-fraunces font-light'>Hi there,  <span class='text-[#838486]'>I'm Lolu.</span></span>
         {#if skill?.toLowerCase() === 'design'}
-         <div 
-        style="animation: fadeInUp 0.6s ease-out forwards; animation-delay: {2 * 0.2}s; opacity: 0; transform: translateY(10px);"
-        class="mb-[5px] md:mb-[20px] md:leading-[55px] leading-[45px] animation: fadeInUp tracking-tighter md:tracking-[-3px] text-[2.5rem] md:text-[2.7rem] font-fraunces font-light">
+         <div
+        style="--d: 0.4s"
+        class="reveal reveal-block mb-[5px] md:mb-[20px] md:leading-[55px] leading-[45px] tracking-tighter md:tracking-[-3px] text-[2.5rem] md:text-[2.7rem] font-fraunces font-light">
         <span class='text-[#838486] inline-flex items-center font-fraunces font-light'>Product Designer <DesignerSpan/> </span> focused on crafting and delivering <span class="text-[#ccd0d8] bg-[#000] shadow">intuitive</span> user experiences
         </div>
         {:else}
-         <div 
-        style="animation: fadeInUp 0.6s ease-out forwards; animation-delay: {2 * 0.2}s; opacity: 0; transform: translateY(10px);"
-        class="mb-[5px] md:mb-[20px] md:leading-[55px] leading-[45px] animation: fadeInUp tracking-tighter md:tracking-[-3px] text-[2.5rem] md:text-[3rem] font-fraunces font-light">
+         <div
+        style="--d: 0.4s"
+        class="reveal reveal-block mb-[5px] md:mb-[20px] md:leading-[55px] leading-[45px] tracking-tighter md:tracking-[-3px] text-[2.5rem] md:text-[3rem] font-fraunces font-light">
           a <span class='text-[#838486] inline-flex items-center'>Developer <Span/> </span> and <span class='text-[#838486] inline-flex items-center font-fraunces font-light'>Designer <DesignerSpan/> </span> focused on delivering <span class="text-[#ccd0d8] bg-[#000] shadow-md px-2">exceptional</span> and  <span class='text-[#ccd0d8] bg-[#000] shadow-md px-2'>complex software</span>
         </div>
         {/if}
-        
+
          {#if skill === 'dev'}
-        <p 
-        style="animation: fadeInUp 0.6s ease-out forwards; animation-delay: {3 * 0.2}s; opacity: 0; transform: translateY(10px);"
-        class='text-[#565656] mt-[20px] md:mt-[10px] font-light'>i've gathered over 5 years of experience in software development and UI/UX design across a broad range of industries, I solve product and business problems using tools such as Figma, no-code web and e-commerce store builders, TypeScript, React/Next.js, React Native, SvelteKit, Node.js, and various databases.
-         <span class='inline-flex flex-wrap gap-1 mt-3 text-[.9rem] items-center'> I most recently worked as a Design Engineer at &nbsp; <span> <Odysee/> </span> <a class=' font-bold hover:underline' target="_blank" href='https://odysee.com/'>Odysee</a>, one of the largest decentralized video-sharing platform.</span> 
+        <p
+        style="--d: 0.6s"
+        class='reveal reveal-block text-[#565656] mt-[20px] md:mt-[10px] font-light'>i've gathered over 5 years of experience in software development and UI/UX design across a broad range of industries, I solve product and business problems using tools such as Figma, no-code web and e-commerce store builders, TypeScript, React/Next.js, React Native, SvelteKit, Node.js, and various databases.
+         <span class='inline-flex flex-wrap gap-1 mt-3 text-[.9rem] items-center'> I most recently worked as a Design Engineer at &nbsp; <span> <Odysee/> </span> <a class=' font-bold hover:underline' target="_blank" href='https://odysee.com/'>Odysee</a>, one of the largest decentralized video-sharing platform.</span>
       </p>
        {:else if skill?.toLowerCase() === 'design'}
-        <p 
-        style="animation: fadeInUp 0.6s ease-out forwards; animation-delay: {3 * 0.2}s; opacity: 0; transform: translateY(10px);"
-        class='text-[#565656] mt-[20px] md:mt-[10px] font-light'>i've gathered over 5 years of experience in product design across a broad range of industries, I've designed and built complex design systems, designed complex software user interfaces to solve sophisticated product and business problems using tools such as Figma, no-code web and e-commerce store builders.
-         <span class='inline-flex flex-wrap gap-1 mt-3 text-[.9rem] items-center'> I most recently worked as a Design Engineer at &nbsp; <span> <Odysee/> </span> <a class=' font-bold hover:underline' target="_blank" href='https://odysee.com/'>Odysee</a>, one of the largest decentralized video-sharing platform.</span> 
+        <p
+        style="--d: 0.6s"
+        class='reveal reveal-block text-[#565656] mt-[20px] md:mt-[10px] font-light'>i've gathered over 5 years of experience in product design across a broad range of industries, I've designed and built complex design systems, designed complex software user interfaces to solve sophisticated product and business problems using tools such as Figma, no-code web and e-commerce store builders.
+         <span class='inline-flex flex-wrap gap-1 mt-3 text-[.9rem] items-center'> I most recently worked as a Design Engineer at &nbsp; <span> <Odysee/> </span> <a class=' font-bold hover:underline' target="_blank" href='https://odysee.com/'>Odysee</a>, one of the largest decentralized video-sharing platform.</span>
       </p>
       {/if}
-        <div 
-        style="animation: fadeInUp 0.6s ease-out forwards; animation-delay: {4 * 0.2}s; opacity: 0; transform: translateY(10px);"
-        class="mt-[30px] w-full flex items-center">
-        <a 
+        <div
+        style="--d: 0.8s"
+        class="reveal reveal-block mt-[30px] w-full flex items-center">
+        <a
         target="_blank"
         href='mailto:davidebe63@gmail.com'
         class='gap-1 text-[#fff] bg-[#000] w-fit p-[10px] h-[45px] rounded-[15px] flex items-center justify-center px-[20px]'>
-          Send an email 
+          Send an email
           <Mail
           size={14}
           />
         </a>
-        <a 
+        <a
         target="_blank"
         href='https://calendar.app.google/4PWEEC1grsbukDpe9'
         class='text-[#000] w-fit p-[10px] ml-[30px]  h-[45px] rounded-[15px] flex items-center justify-center border border-gray-400'>
@@ -84,24 +84,24 @@ const links = [
         </a>
         </div>
       </div>
-  
+
       <div class="flex gap-4 my-[20px] md:mt-0 mt-[50px] font-fraunces font-light!">
         <div class="flex flex-col items-start justify-center gap-2">
           {#each links.slice(0,5) as item, index (item.name)}
           <a
-            class="group text-[1.4rem] flex items-center gap-1 text-[#181b21] hover:text-primary transition-all duration-300 relative overflow-hidden"
+            class="icon-link group text-[1.4rem] flex items-center gap-1 text-[#181b21] hover:text-primary transition-colors duration-300 relative overflow-hidden"
             href={item.link}
             target="_blank"
-            style="animation: fadeInUp 0.6s ease-out forwards; animation-delay: {index * 0.2}s; opacity: 0; transform: translateY(10px);"
+            style="--d: {1 + index * 0.09}s; --sx: 70px; --sy: {(2 - index) * 55}px; --rot: {index % 2 ? 12 : -12}deg;"
           >
           {#if typeof item.logo === 'string'}
           <img
-          class='h-[32px] w-[32px]'
+          class='icon-wrap h-[32px] w-[32px]'
           src={item.logo}
           alt='logo'
           />
           {:else}
-          <span class="w-fit h-fit">
+          <span class="icon-wrap w-fit h-fit">
             <svelte:component this={item.logo} />
           </span>
           {/if}
@@ -122,19 +122,19 @@ const links = [
         <div class="flex flex-col items-start justify-start gap-2">
           {#each links.slice(5,10) as item, index (item.name)}
           <a
-            class="group text-[1.4rem] flex items-center gap-1 text-[#181b21] hover:text-primary transition-all duration-300 relative overflow-hidden"
+            class="icon-link group text-[1.4rem] flex items-center gap-1 text-[#181b21] hover:text-primary transition-colors duration-300 relative overflow-hidden"
             href={item.link}
             target="_blank"
-            style="animation: fadeInUp 0.6s ease-out forwards; animation-delay: {index * 0.2}s; opacity: 0; transform: translateY(10px);"
+            style="--d: {1 + (index + 5) * 0.09}s; --sx: -70px; --sy: {(2 - index) * 55}px; --rot: {index % 2 ? -12 : 12}deg;"
           >
           {#if typeof item.logo === 'string'}
           <img
-          class='h-[32px] w-[32px]'
+          class='icon-wrap h-[32px] w-[32px]'
           src={item.logo}
           alt='logo'
           />
           {:else}
-          <span class="w-fit h-fit">
+          <span class="icon-wrap w-fit h-fit">
             <svelte:component this={item.logo} />
           </span>
           {/if}
@@ -153,5 +153,64 @@ const links = [
         {/each}
         </div>
       </div>
-  
+
   </div>
+
+<style>
+  /* Text: wipes in left to right from a mask */
+  .reveal {
+    display: inline-block;
+    clip-path: inset(-0.2em 100% -0.2em 0);
+    transform: translateX(-10px);
+    opacity: 0;
+    animation: reveal 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  .reveal-block {
+    display: block;
+  }
+  @keyframes reveal {
+    to {
+      clip-path: inset(-0.2em -0.2em -0.2em 0);
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* Icons: start bunched toward the middle, spread out with an overshoot */
+  .icon-link {
+    opacity: 0;
+    transform: translate(var(--sx), var(--sy)) scale(0.5) rotate(var(--rot));
+    animation: spread 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes spread {
+    to {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+  }
+
+  /* Each icon hops on hover */
+  .icon-wrap {
+    display: inline-block;
+  }
+  .icon-link:hover .icon-wrap {
+    animation: hop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes hop {
+    0%   { transform: translateY(0) scale(1); }
+    35%  { transform: translateY(-6px) scale(1.12) rotate(-6deg); }
+    70%  { transform: translateY(1px) scale(0.97) rotate(3deg); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .icon-link {
+      animation: none;
+      opacity: 1;
+      clip-path: none;
+      transform: none;
+    }
+  }
+</style>
