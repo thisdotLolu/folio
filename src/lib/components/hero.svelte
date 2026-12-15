@@ -36,37 +36,37 @@ const links = [
         </div>
         <span
         style="--d: 0.2s"
-        class='reveal font-regular md:tracking-[-3px] leading-[55px] tracking-tighter text-[2.4rem] md:text-[2.7rem] font-fraunces font-light'>Hi there,  <span class='text-[#838486]'>I'm Lolu.</span></span>
+        class='reveal inline-block font-regular md:tracking-[-3px] leading-[55px] tracking-tighter text-[2.4rem] md:text-[2.7rem] font-fraunces font-light'>Hi there,  <span class='text-[#838486]'>I'm Lolu.</span></span>
         {#if skill?.toLowerCase() === 'design'}
          <div
         style="--d: 0.4s"
-        class="reveal reveal-block mb-[5px] md:mb-[20px] md:leading-[55px] leading-[45px] tracking-tighter md:tracking-[-3px] text-[2.5rem] md:text-[2.7rem] font-fraunces font-light">
-        <span class='text-[#838486] inline-flex items-center font-fraunces font-light'>Product Designer <DesignerSpan/> </span> focused on crafting and delivering <span class="text-[#ccd0d8] bg-[#000] shadow">intuitive</span> user experiences
+        class="reveal mb-[5px] md:mb-[20px] md:leading-[55px] leading-[45px] tracking-tighter md:tracking-[-3px] text-[2.5rem] md:text-[2.7rem] font-fraunces font-light">
+        <span class='text-[#838486] inline-flex items-center font-fraunces font-light'>Product Designer <span class="icon-stack"><DesignerSpan/></span> </span> focused on crafting and delivering <span class="text-[#ccd0d8] bg-[#000] shadow">intuitive</span> user experiences
         </div>
         {:else}
          <div
         style="--d: 0.4s"
-        class="reveal reveal-block mb-[5px] md:mb-[20px] md:leading-[55px] leading-[45px] tracking-tighter md:tracking-[-3px] text-[2.5rem] md:text-[3rem] font-fraunces font-light">
-          a <span class='text-[#838486] inline-flex items-center'>Developer <Span/> </span> and <span class='text-[#838486] inline-flex items-center font-fraunces font-light'>Designer <DesignerSpan/> </span> focused on delivering <span class="text-[#ccd0d8] bg-[#000] shadow-md px-2">exceptional</span> and  <span class='text-[#ccd0d8] bg-[#000] shadow-md px-2'>complex software</span>
+        class="reveal mb-[5px] md:mb-[20px] md:leading-[55px] leading-[45px] tracking-tighter md:tracking-[-3px] text-[2.5rem] md:text-[3rem] font-fraunces font-light">
+          a <span class='text-[#838486] inline-flex items-center'>Developer <span class="icon-stack"><Span/></span> </span> and <span class='text-[#838486] inline-flex items-center font-fraunces font-light'>Designer <span class="icon-stack"><DesignerSpan/></span> </span> focused on delivering <span class="text-[#ccd0d8] bg-[#000] shadow-md px-2">exceptional</span> and  <span class='text-[#ccd0d8] bg-[#000] shadow-md px-2'>complex software</span>
         </div>
         {/if}
 
          {#if skill === 'dev'}
         <p
         style="--d: 0.6s"
-        class='reveal reveal-block text-[#565656] mt-[20px] md:mt-[10px] font-light'>i've gathered over 5 years of experience in software development and UI/UX design across a broad range of industries, I solve product and business problems using tools such as Figma, no-code web and e-commerce store builders, TypeScript, React/Next.js, React Native, SvelteKit, Node.js, and various databases.
+        class='reveal text-[#565656] mt-[20px] md:mt-[10px] font-light'>i've gathered over 5 years of experience in software development and UI/UX design across a broad range of industries, I solve product and business problems using tools such as Figma, no-code web and e-commerce store builders, TypeScript, React/Next.js, React Native, SvelteKit, Node.js, and various databases.
          <span class='inline-flex flex-wrap gap-1 mt-3 text-[.9rem] items-center'> I most recently worked as a Design Engineer at &nbsp; <span> <Odysee/> </span> <a class=' font-bold hover:underline' target="_blank" href='https://odysee.com/'>Odysee</a>, one of the largest decentralized video-sharing platform.</span>
       </p>
        {:else if skill?.toLowerCase() === 'design'}
         <p
         style="--d: 0.6s"
-        class='reveal reveal-block text-[#565656] mt-[20px] md:mt-[10px] font-light'>i've gathered over 5 years of experience in product design across a broad range of industries, I've designed and built complex design systems, designed complex software user interfaces to solve sophisticated product and business problems using tools such as Figma, no-code web and e-commerce store builders.
+        class='reveal text-[#565656] mt-[20px] md:mt-[10px] font-light'>i've gathered over 5 years of experience in product design across a broad range of industries, I've designed and built complex design systems, designed complex software user interfaces to solve sophisticated product and business problems using tools such as Figma, no-code web and e-commerce store builders.
          <span class='inline-flex flex-wrap gap-1 mt-3 text-[.9rem] items-center'> I most recently worked as a Design Engineer at &nbsp; <span> <Odysee/> </span> <a class=' font-bold hover:underline' target="_blank" href='https://odysee.com/'>Odysee</a>, one of the largest decentralized video-sharing platform.</span>
       </p>
       {/if}
         <div
         style="--d: 0.8s"
-        class="reveal reveal-block mt-[30px] w-full flex items-center">
+        class="reveal mt-[30px] w-full flex flex-row items-center">
         <a
         target="_blank"
         href='mailto:davidebe63@gmail.com'
@@ -157,17 +157,13 @@ const links = [
   </div>
 
 <style>
-  /* Text: wipes in left to right from a mask */
+  /* ---------- Text: wipes in left to right from a mask ---------- */
   .reveal {
-    display: inline-block;
     clip-path: inset(-0.2em 100% -0.2em 0);
     transform: translateX(-10px);
     opacity: 0;
     animation: reveal 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
     animation-delay: var(--d, 0s);
-  }
-  .reveal-block {
-    display: block;
   }
   @keyframes reveal {
     to {
@@ -177,7 +173,7 @@ const links = [
     }
   }
 
-  /* Icons: start bunched toward the middle, spread out with an overshoot */
+  /* ---------- Right-hand social links: spread in with overshoot ---------- */
   .icon-link {
     opacity: 0;
     transform: translate(var(--sx), var(--sy)) scale(0.5) rotate(var(--rot));
@@ -191,7 +187,6 @@ const links = [
     }
   }
 
-  /* Each icon hops on hover */
   .icon-wrap {
     display: inline-block;
   }
@@ -205,12 +200,64 @@ const links = [
     100% { transform: translateY(0) scale(1); }
   }
 
+  /* ---------- Hero text span icons ----------
+     Structure assumed: .icon-stack > (component root) > (each icon).
+     1. Icons start stacked behind the first one.
+     2. They slide out to the right with a springy overshoot.
+     3. Then each one jumps, staggered, every 5 seconds.
+     Spread uses `translate`, jump uses `transform`, so they don't conflict. */
+  :global(.icon-stack) {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+  :global(.icon-stack > * > *) {
+    position: relative;
+    z-index: calc(10 - var(--i, 0));
+    translate: 0 0;
+    animation:
+      stack-spread 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) calc(1.4s + var(--i, 0) * 0.12s) both,
+      stack-jump 5s ease-in-out calc(3.2s + var(--i, 0) * 0.1s) infinite;
+  }
+  :global(.icon-stack > * > *:nth-child(1)) { --i: 0; --o0: 1; }
+  :global(.icon-stack > * > *:nth-child(2)) { --i: 1; }
+  :global(.icon-stack > * > *:nth-child(3)) { --i: 2; }
+  :global(.icon-stack > * > *:nth-child(4)) { --i: 3; }
+  :global(.icon-stack > * > *:nth-child(5)) { --i: 4; }
+  :global(.icon-stack > * > *:nth-child(6)) { --i: 5; }
+
+  /* 4px approximates the gap between icons; adjust if yours differs */
+  @keyframes -global-stack-spread {
+    from {
+      translate: calc(var(--i, 0) * -1 * (100% + 4px)) 0;
+      opacity: var(--o0, 0);
+    }
+    30% {
+      opacity: 1;
+    }
+    to {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
+  @keyframes -global-stack-jump {
+    0%, 78%, 100% { transform: translateY(0); }
+    84%           { transform: translateY(-7px); }
+    90%           { transform: translateY(0); }
+    94%           { transform: translateY(-3px); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .reveal, .icon-link {
       animation: none;
       opacity: 1;
       clip-path: none;
       transform: none;
+    }
+    :global(.icon-stack > * > *) {
+      animation: none;
+      opacity: 1;
+      translate: 0 0;
     }
   }
 </style>
