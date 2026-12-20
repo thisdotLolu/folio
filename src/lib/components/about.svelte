@@ -32,7 +32,7 @@
   ];
 </script>
 
-<section class="font-inter mx-auto w-full max-w-[1400px] px-5 py-24 md:px-10 md:py-40">
+<section class="font-inter mx-auto w-full max-w-[1400px] px-5 py-24 md:px-10 md:py-40 h-fit">
   <p use:reveal data-reveal class="font-mono text-xs uppercase tracking-[0.14em] text-muted">(About me)</p>
 
   <!-- big statement -->
@@ -54,7 +54,7 @@
   <div class="mt-16 grid gap-14 md:mt-24 md:grid-cols-12">
 
     <!-- left: portrait + stats -->
-    <div class="md:col-span-4">
+    <div class="order-2 md:order-1 md:col-span-4">
       <div use:reveal data-reveal class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-surface">
         <div class="zoom-img h-full w-full object-cover bg-white/10" src={me} alt="Lolu David" />
       </div>
@@ -75,21 +75,21 @@
     </div>
 
     <!-- right: copy -->
-    <div class="md:col-span-7 md:col-start-6">
+    <div class="order-1 md:order-2 md:col-span-7 md:col-start-6">
       <p use:reveal data-reveal class="text-[1.1rem] tracking-[-0.02em] text-muted">
         {isDesign ? 'Product Designer & Nocode Developer' : 'Full-Stack Developer & UI/UX Designer'}
       </p>
 
-      <div class="mt-6 flex flex-col gap-5 text-[1.1rem] font-light leading-relaxed text-fg/80">
+      <div class="md:w-full w-[90vw] mt-6 flex flex-col gap-5 text-[1.1rem] font-light leading-relaxed text-fg/80">
         {#if !isDesign}
-          <p use:reveal data-reveal>I'm a multidisciplinary software engineer and designer with 5+ years of experience building user-focused products and scalable systems. My work blends clean code with elegant UI—solving real business problems with tools like Figma, React, SvelteKit, Nodejs etc.</p>
-          <p use:reveal data-reveal>I've worked across Fintech, Blockchain, Education, and Ecommerce, partnering with companies across Africa, Europe and the U.S. From MVPs to dashboards, I bring clarity and purpose to every screen I touch.</p>
-          <p use:reveal data-reveal>Currently open to new opportunities—contract or full-time—where I can help design and build thoughtful digital experiences.</p>
-          <p use:reveal data-reveal>When I’m not designing or shipping code, you’ll find me exploring animation or deep-diving into the psychology of good UX.</p>
+          I'm a multidisciplinary software engineer and designer with 5+ years of experience building user-focused products and scalable systems. My work blends clean code with elegant UI—solving real business problems with tools like Figma, React, SvelteKit, Nodejs etc.
+          I've worked across Fintech, Blockchain, Education, and Ecommerce, partnering with companies across Africa, Europe and the U.S. From MVPs to dashboards, I bring clarity and purpose to every screen I touch.
+          Currently open to new opportunities—contract or full-time—where I can help design and build thoughtful digital experiences.
+          When I’m not designing or shipping code, you’ll find me exploring animation or deep-diving into the psychology of good UX.
         {:else}
-          <p use:reveal data-reveal>I'm a Senior Product Designer who extends design principles beyond aesthetics and clean layouts, all the way to human psychology. I'm not just proficient in Figma; I deeply understand how users interact with digital products and make design decisions that enable seamless experiences.</p>
-          <p use:reveal data-reveal>I've built complex design systems to ensure scalability and consistency within components on large scale design projects.</p>
-          <p use:reveal data-reveal>I've also experienced the ins and outs of no-code tools so you don't have to. I've navigated and mastered the features of no-code tools like Webflow and Framer. I'm not your average no-code developer I don't just drag and drop elements. I leverage custom code to push the boundaries of what no-code tools can achieve, creating unique and innovative web experiences.</p>
+          I'm a Senior Product Designer who extends design principles beyond aesthetics and clean layouts, all the way to human psychology. I'm not just proficient in Figma; I deeply understand how users interact with digital products and make design decisions that enable seamless experiences.
+          I've built complex design systems to ensure scalability and consistency within components on large scale design projects.
+          I've also experienced the ins and outs of no-code tools so you don't have to. I've navigated and mastered the features of no-code tools like Webflow and Framer. I'm not your average no-code developer I don't just drag and drop elements. I leverage custom code to push the boundaries of what no-code tools can achieve, creating unique and innovative web experiences.
         {/if}
       </div>
 

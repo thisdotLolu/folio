@@ -111,7 +111,7 @@ injectAnalytics({ mode: dev ? 'development' : 'production' });
     <section id="about" class="bg-transparent py-[100px] h-[1000px] w-full">
       <About {skill} />
     </section>
-    <div class="overflow-x-hidden bg-[black] mt-[500px]">
+    <div class="overflow-x-hidden bg-[black] md:mt-[500px]">
       <!-- <Footer /> -->
     </div>
   </div>
