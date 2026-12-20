@@ -55,7 +55,7 @@
     </div>
 
     <!-- headline -->
-    <h1 class="mt-8 max-w-[1250px] text-[clamp(1.4rem,6.2vw,2.8rem)] leading-[1] tracking-[-0.045em] md:mt-10">
+    <h1 class="mt-8 max-w-[1250px] text-[1.8rem] md:text-[clamp(1.4rem,6.2vw,2.8rem)] leading-[1] tracking-[-0.045em] md:mt-10">
       <span use:reveal data-reveal style="--d:.1s" class="block">
         Hi there, <span class="text-muted">I'm Lolu.</span>
       </span>
@@ -90,7 +90,7 @@
     <!-- intro + links -->
     <div class="mt-12 grid gap-12 md:mt-20 md:grid-cols-12">
       <div class="md:col-span-6">
-        <p use:reveal data-reveal style="--d:.45s" class="max-w-[560px] text-[1.05rem] font-light leading-relaxed text-muted">
+        <p use:reveal data-reveal style="--d:.45s" class="max-w-[560px] text-[.9rem] md:text-[1.05rem] font-light leading-relaxed text-muted">
           {#if isDesign}
             i've gathered over 5 years of experience in product design across a broad range of industries, I've designed and built complex design systems, designed complex software user interfaces to solve sophisticated product and business problems using tools such as Figma, no-code web and e-commerce store builders.
           {:else}

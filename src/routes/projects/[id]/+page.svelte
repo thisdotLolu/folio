@@ -14,14 +14,9 @@
     ArrowUp,
     ChevronDown,
     ExternalLink,
-    Link,
-    Link2Off,
     MoveLeft,
   } from "@lucide/svelte";
   import { browser } from "$app/environment";
-  import { goto } from "$app/navigation";
-
-  const tab = $page.url.searchParams.get("tab") || "Development";
 
   let projectId: string;
   projectId = $page.params.id as string;
@@ -40,8 +35,6 @@
   $: toolsUsed = project?.toolsUsed || "";
   $: link = project?.link || project?.caseStudyLink || "";
   $: shortDescription = project?.shortDescription || "";
-  $: tag = project?.tag || "Design";
-
 
   let allImagesOpen = false;
 
@@ -65,14 +58,11 @@
   }
 
   function scrollToTop() {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 </script>
 
-<div class="relative font-inter bg-white w-full h-full">
+<div class="relative font-inter bg-bg text-fg w-full min-h-screen">
   <div
     class="relative z-10 md:max-w-[1350px] mx-auto flex flex-col items-center justify-start"
   >
@@ -80,35 +70,29 @@
 
     {#if project}
       <div
-        class="w-full md:p-8 !pt-[100px] md:max-w-[900px] max-w-[94vw] mx-auto"
+        class="w-full md:p-8 !pt-[100px] md:max-w-[860px] max-w-[92vw] mx-auto"
       >
         <button
           on:click={nav_back}
-          class="bg-[#d5d8dd8b] cursor-pointer mb-[30px] h-[35px] px-[10px] flex items-center gap-1 rounded-[10px] w-fit"
+          class="mb-[26px] flex h-[32px] w-fit cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 text-[.8rem] text-fg transition-colors hover:bg-white/10"
         >
           <MoveLeft size={12} /> Back
         </button>
-        <div class="mb-8">
+
+        <div class="mb-7">
           <h1
-            class="text-4xl font-medium mb-4 tracking-[-2px] md:tracking-[-1px]"
+            class="mb-3 text-[1.6rem] md:text-[2rem] font-medium leading-tight tracking-[-0.04em] text-fg"
           >
             {title}
           </h1>
-          <p
-            class="text-xl text-[#7a8293] mb-2 tracking-[-.8px] md:tracking-[-.10px]"
-          >
+          <p class="mb-1.5 text-base md:text-[1.05rem] text-muted tracking-[-0.02em]">
             {role}
           </p>
-          <p
-            class="text-lg text-[#7a8293] mb-4 tracking-[-.5px] md:tracking-[-.10px]"
-          >
+          <p class="mb-3 text-[.9rem] md:text-[.95rem] text-muted tracking-[-0.01em]">
             {shortDescription}
           </p>
-          <!-- {#each toolsUsed.split(',') as tool (tool)}
-          <span class="text-[#000] text-[10px] bg-[#f6f8f7] px-2 py-[2px] rounded-full">{tool.trim()}</span>
-          {/each} -->
-          <p class="text-[#7a8293] mb-4 tracking-[-.5px] md:tracking-[-.10px]">
-            <strong>Tools:</strong>
+          <p class="mb-4 text-[.85rem] text-muted tracking-[-0.01em]">
+            <strong class="font-medium text-fg">Tools:</strong>
             {toolsUsed}
           </p>
           {#if link}
@@ -116,106 +100,124 @@
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex gap-2 items-center rounded-full bg-[#000] text-white px-4 py-1 hover:bg-[#2a2929] transition-colors"
+              class="group inline-flex h-10 items-center gap-2 rounded-full bg-fg px-5 text-[.85rem] font-medium text-bg transition-transform duration-300 hover:scale-[1.04] active:scale-[0.98]"
             >
               Visit Project
-              <ExternalLink size={15} />
+              <ExternalLink
+                size={14}
+                class="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </a>
           {/if}
         </div>
-        
+
         {#if isLandingPages}
-        <div class="mb-8 rounded-[16px] border border-[#7a82931a] overflow-hidden">
-                  <button
-                    on:click={() => (allImagesOpen = !allImagesOpen)}
-                    class="w-full flex items-center justify-between px-5 py-4 bg-[#f6f8f7] hover:bg-[#eef0ee] transition-colors cursor-pointer text-left"
+          <div class="mb-7 overflow-hidden rounded-[16px] border border-line">
+            <button
+              on:click={() => (allImagesOpen = !allImagesOpen)}
+              class="flex w-full cursor-pointer items-center justify-between bg-surface px-5 py-3.5 text-left transition-colors hover:bg-white/10"
+            >
+              <span class="text-[.85rem] font-medium text-fg">
+                {allImagesOpen
+                  ? "Hide project images"
+                  : "Click to View project images"}
+              </span>
+              <span
+                class="inline-block text-muted transition-transform duration-300"
+                style="transform: rotate({allImagesOpen ? 180 : 0}deg)"
+              >
+                <ChevronDown size={18} />
+              </span>
+            </button>
+
+            {#if allImagesOpen}
+              <div class="flex flex-col gap-4 bg-surface p-4">
+                {#each allLandingImages as { img, projectTitle }}
+                  <div
+                    class="overflow-hidden rounded-[10px] border border-line bg-bg"
                   >
-                    <span class="text-sm font-medium text-[#000]">
-                      {allImagesOpen ? 'Hide project images' : 'Click to View project images'}
-                    </span>
-                    <span
-                      class="text-[#7a8293] text-xs inline-block transition-transform duration-300"
-                      style="transform: rotate({allImagesOpen ? 180 : 0}deg)"
-                    >
-                  <ChevronDown/>  
-                  </span>
-                  </button>
-
-                  {#if allImagesOpen}
-                    <div class="flex flex-col gap-4 p-4 bg-[#f6f8f7]">
-                      {#each allLandingImages as { img, projectTitle }}
-                        <div class="bg-white rounded-[10px] shadow-sm overflow-hidden">
-                          <img
-                            srcset={img}
-                            alt="{projectTitle} screenshot"
-                            class="w-full object-contain"
-                          />
-                        </div>
-                      {/each}
-                    </div>
-                  {/if}
+                    <img
+                      srcset={img}
+                      alt="{projectTitle} screenshot"
+                      class="w-full object-contain"
+                    />
+                  </div>
+                {/each}
+              </div>
+            {/if}
           </div>
-          {/if}
+        {/if}
 
-        <hr class="my-[40px] border-[#7a82933b]" />
-        <div class="mb-8">
-          <h2 class="text-2xl tracking-[-1px] font-semibold mb-1">
+        <hr class="my-[32px] border-line" />
+
+        <div class="mb-7">
+          <h2 class="mb-2 text-[1.2rem] font-semibold tracking-[-0.03em] text-fg">
             Description
           </h2>
-          <p class="text-[#7a8293] leading-relaxed font-light tracking-[-.2px]">
+          <p
+            class="text-[.9rem] md:text-[.95rem] font-light leading-relaxed tracking-[-0.01em] text-muted"
+          >
             {@html linkify(longDescription)}
           </p>
         </div>
 
         {#if images.length > 0 && title !== "Pet Health" && title !== "Vently"}
-          <div class="mb-8">
-          {#if !isLandingPages}
-            <h2 class="text-2xl font-semibold mb-4 tracking-[-1px]">
-              Project Images
-            </h2>
+          <div class="mb-7">
+            {#if !isLandingPages}
+              <h2 class="mb-4 text-[1.2rem] font-semibold tracking-[-0.03em] text-fg">
+                Project Images
+              </h2>
             {/if}
-            <div class="flex items-center flex-col justify-start gap-4">
+            <div class="flex flex-col items-center justify-start gap-4">
               {#each images as image, index}
                 <div
-                  class="bg-gray-100 shadow-2xl h-fit rounded-lg overflow-hidden"
+                  class="h-fit overflow-hidden rounded-lg border border-line bg-surface"
                 >
-                {#if image}
-                  <img
-                    srcset={image}
-                    alt="{title} screenshot {index + 1}"
-                    class="object-contain transition-transform duration-300"
-                  />
-                {/if}
+                  {#if image}
+                    <img
+                      srcset={image}
+                      alt="{title} screenshot {index + 1}"
+                      class="object-contain transition-transform duration-300"
+                    />
+                  {/if}
                 </div>
               {/each}
             </div>
 
             {#if isLandingPages}
-              <hr class="my-[40px] border-[#7a82933b]" />
-              <div class="mb-8">
-                <h2 class="text-2xl font-semibold mb-6 tracking-[-1px]">
+              <hr class="my-[32px] border-line" />
+              <div class="mb-7">
+                <h2 class="mb-5 text-[1.2rem] font-semibold tracking-[-0.03em] text-fg">
                   Landing Pages
                 </h2>
 
-                <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 place-items-center">
+                <div
+                  class="grid w-full grid-cols-1 place-items-center gap-5 md:grid-cols-2 lg:grid-cols-3"
+                >
                   {#each landingPageProjects as lp (lp.slug)}
                     <a
                       href={lp.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="relative h-[300px] md:h-[230px] w-full shadow-[1px_1px_20px_1px_rgba(0,0,0,0.1)] border-[#fff] rounded-[20px] border-[10px] overflow-hidden bg-[#fff]"
+                      class="relative h-[300px] w-full overflow-hidden rounded-[20px] border border-line bg-surface p-[8px] md:h-[230px]"
                     >
                       <img
                         srcset={lp.img}
                         alt={lp.title}
-                        class="w-full object-contain rounded-[10px]"
+                        class="w-full rounded-[10px] object-contain"
                       />
-                      <div class="absolute bottom-0 left-0 w-full py-2 bg-white text-black">
-                        <p class="text-sm font-semibold">{lp.title}</p>
-                        <p class="text-xs text-[#7a8293]">{lp.shortDescription}</p>
-                        <div class="flex flex-wrap gap-1 mt-1">
+                      <div
+                        class="absolute bottom-0 left-0 w-full bg-surface px-3 py-2 text-fg"
+                      >
+                        <p class="text-[.8rem] font-semibold">{lp.title}</p>
+                        <p class="text-[.7rem] text-muted">
+                          {lp.shortDescription}
+                        </p>
+                        <div class="mt-1 flex flex-wrap gap-1">
                           {#each lp.toolsUsed.split(",") as tool (tool)}
-                            <span class="text-[#000] text-[10px] bg-[#f6f8f7] px-2 py-[2px] rounded-full">
+                            <span
+                              class="rounded-full bg-white/10 px-2 py-[2px] text-[10px] text-fg"
+                            >
                               {tool.trim()}
                             </span>
                           {/each}
@@ -228,18 +230,18 @@
             {/if}
           </div>
         {:else}
-          <div class="mb-8">
-            <h2 class="text-2xl font-semibold mb-4 tracking-[-1px]">
+          <div class="mb-7">
+            <h2 class="mb-4 text-[1.2rem] font-semibold tracking-[-0.03em] text-fg">
               Project Images
             </h2>
             <div
-              class="grid md:grid-cols-4 grid-cols-1 gap-4 place-items-start"
+              class="grid grid-cols-1 place-items-start gap-4 md:grid-cols-4"
             >
               {#each images as image, index}
                 <img
                   srcset={image}
                   alt="{title} screenshot {index + 1}"
-                  class="shadow-2xl transition-transform duration-300 rounded-3xl"
+                  class="rounded-3xl border border-line transition-transform duration-300"
                 />
               {/each}
             </div>
@@ -247,9 +249,9 @@
         {/if}
       </div>
     {:else}
-      <div class="w-full p-8 text-center">
-        <h1 class="text-4xl font-bold mb-4">Project Not Found</h1>
-        <p class="text-xl text-gray-600 font-thin">
+      <div class="w-full p-8 pt-[120px] text-center">
+        <h1 class="mb-3 text-[1.8rem] font-semibold text-fg">Project Not Found</h1>
+        <p class="text-base font-light text-muted">
           The project "{projectId}" could not be found.
         </p>
       </div>
@@ -258,8 +260,9 @@
 
   <button
     on:click={scrollToTop}
-    class="fixed right-4 shadow-xl bottom-4 bg-[#d5d8dd8b] text-black rounded-full p-1 cursor-pointer z-[1000]"
+    aria-label="Scroll to top"
+    class="fixed bottom-4 right-4 z-[1000] cursor-pointer rounded-full border border-line bg-surface p-1.5 text-fg shadow-xl transition-colors hover:bg-white/10"
   >
-    <ArrowUp class="cursor-pointer" />
+    <ArrowUp size={18} />
   </button>
 </div>
