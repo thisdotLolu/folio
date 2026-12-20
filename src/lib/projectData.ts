@@ -94,7 +94,7 @@ export const devProjects:DevProject[] = [
     },
    {
       name:"verus",
-      img: '/covers/verus.png',
+      img: '/projects/verus-mobile.png',
       title: 'Verus Mobile',
       link: 'https://github.com/VerusCoin/Verus-Mobile',
       shortDescription: 'Contribution to mobile app features',
