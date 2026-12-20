@@ -1,26 +1,25 @@
 <script lang="ts">
-  export let setSelectedIndicator: (val: string) => void;
-  export let data: { title: string; href: string;}
+  import { fly } from 'svelte/transition';
+  import { ArrowUpRight } from '@lucide/svelte';
+
+  export let data: { title: string; href: string };
   export let index: number;
   export let isActive: boolean;
-
-  import { fly, scale } from 'svelte/transition';
-
-  const { title, href} = data;
 </script>
 
-<button
-  on:click={()=>isActive = !isActive}
-  on:mouseenter={() => setSelectedIndicator(href)}
-  transition:fly={{ x: 80, delay: index * 50, duration: 800, easing: t => t }}
-  class="text-[#000] text-[1.2rem] no-underline flex items-center relative cursor-pointer"
+<!-- No <a>/<button> in here: the parent already renders the link -->
+<div
+  in:fly|global={{ y: 40, delay: 150 + index * 80, duration: 800, easing: (t) => 1 - Math.pow(1 - t, 4) }}
+  class="group flex items-center gap-4"
 >
-  {#if isActive}
-    <div
-      transition:scale={{ duration: 300 }}
-      class="w-[10px] h-[10px] bg-white rounded-full absolute left-[-30px]"
-    ></div>
-  {/if}
-
-  <a href={href}>{title}</a>
-</button>
+  <span class="w-6 font-mono text-xs text-muted">0{index + 1}</span>
+  <span
+    class="text-[clamp(2.6rem,13vw,5rem)] leading-none tracking-[-0.05em] transition-colors duration-300 group-hover:text-fg {isActive ? 'text-fg' : 'text-muted'}"
+  >
+    {data.title}
+  </span>
+  <ArrowUpRight
+    size={22}
+    class="ml-auto text-muted transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+  />
+</div>

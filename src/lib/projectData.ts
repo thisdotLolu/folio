@@ -107,7 +107,7 @@ export const devProjects:DevProject[] = [
     {
         name:'glfzy',
         img: '/covers/glfzy-min.png',
-        title: 'Glfzy - Golf Tee time management platform',
+        title: 'Glfzy',
         link: 'https://github.com/thisdotLolu/glfzy-new',
         role:"Svelte Developer",
         shortDescription: 'Groups, Tee times management, Stats, Golf Courses',
@@ -141,20 +141,18 @@ export const devProjects:DevProject[] = [
        '/projects/orma3.webp',
       ]
     },
-     {
-      name:'gldc',
-      title:'GLDC',
-      link:'https://gldc.world',
-      img:'/covers/gldc-min.png',
-      shortDescription:'Crypto Token Website',
-      longDescription:'Design and Development of website and Swap Implementation for a GOLD backed crypto token on SUI Network',
-      toolsUsed:'Figma, Nextjs',
-      tag: 'Design',
-      role:'Designer and Developer',
+    {
+      name:'777',
+      img: '/covers/777sl-min.png',
+      title: '777 Sense Labs',
+      link: 'https://777senselabs.com/collections',
+      shortDescription: 'Web3 collections page.',
+      longDescription: 'Developed collection filtering, searching, and detail views using HeadlessUI, SWR, Wagmi, and Ethers.js.',
+      tag: 'Development',
+      role:'Frontend Developer',
+      toolsUsed:'Nextjs13, SWR, Wagmi, Ethers.js',
       images: [
-        '/projects/gldc1.png',
-        '/projects/gldc2.png',
-        '/projects/gldc3.png'
+       '/projects/777.webp',
       ]
     },
       {
@@ -244,20 +242,7 @@ export const devProjects:DevProject[] = [
        '/projects/learniverse2.webp',
       ]
     },
-    {
-      name:'777',
-      img: '/covers/777sl-min.png',
-      title: '777 Sense Labs',
-      link: 'https://777senselabs.com/collections',
-      shortDescription: 'Web3 collections page.',
-      longDescription: 'Developed collection filtering, searching, and detail views using HeadlessUI, SWR, Wagmi, and Ethers.js.',
-      tag: 'Development',
-      role:'Frontend Developer',
-      toolsUsed:'Nextjs13, SWR, Wagmi, Ethers.js',
-      images: [
-       '/projects/777.webp',
-      ]
-    },
+    
     {
       name:"carlossy",
       img: '/covers/carlossy-min.png',

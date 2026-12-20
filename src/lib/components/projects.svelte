@@ -8,7 +8,7 @@
 <div class='w-full mt-[20px] pb-[20px]'>
     <p class='my-6 text-[1.3rem] tracking-[-.5px] w-full text-center'>Selected Works</p>
     {#if activeTab === 'Development' && skill !== 'design' && skill !== 'Design'}
-    <div class='w-full grid md:grid-cols-2 lg:grid-cols-3 grid-cols-1 place-items-center gap-5'>
+    <div class='w-full grid md:grid-cols-2 lg:grid-cols-3 grid-cols-1 place-items-center gap-5 gap-y-14'>
         {#each devProjects.slice(0,11) as project}
         <Project
         {activeTab}

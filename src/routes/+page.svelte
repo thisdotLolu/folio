@@ -112,7 +112,7 @@ injectAnalytics({ mode: dev ? 'development' : 'production' });
       <About {skill} />
     </section>
     <div class="overflow-x-hidden bg-[black] mt-[500px]">
-      <Footer />
+      <!-- <Footer /> -->
     </div>
   </div>
 </div>

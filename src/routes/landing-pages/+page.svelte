@@ -1,7 +1,10 @@
 <script lang='ts'>
   import { browser } from "$app/environment";
   import Navbar from "$lib/components/navbar.svelte";
+  import Project from "$lib/components/project.svelte";
   import { landingPageProjects } from "$lib/projectData";
+  import { reveal } from "$lib/actions/reveal";
+  import { slide } from "svelte/transition";
   import { ChevronDown, MoveLeft, ArrowUp } from "@lucide/svelte";
   import "../../app.css";
 
@@ -18,90 +21,74 @@
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-
-  function smoothScrollTo(elementId: string) {
-    const element = document.getElementById(elementId.replace("#", ""));
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
 </script>
 
-<div class="relative font-inter bg-white w-full h-full">
-  <div class="relative z-10 md:max-w-[1050px] mx-auto flex flex-col items-center justify-start">
-    <Navbar on:navigate={(event) => smoothScrollTo(event.detail.hash)} />
+<div class="relative min-h-screen w-full bg-bg font-inter text-fg">
+  <div class="relative z-10 mx-auto flex flex-col items-center justify-start md:max-w-[1400px]">
+    <Navbar />
 
-    <div class="w-full !pt-[100px] md:max-w-[1200px] max-w-[94vw] mx-auto">
+    <div class="mx-auto w-full max-w-[94vw] !pt-[110px] md:max-w-[1300px]">
 
       <!-- Back button -->
       <button
         on:click={nav_back}
-        class="bg-[#d5d8dd8b] cursor-pointer mb-[30px] h-[35px] px-[10px] flex items-center gap-1 rounded-[10px] w-fit"
+        use:reveal
+        data-reveal
+        class="group mb-10 flex h-[36px] w-fit cursor-pointer items-center gap-2 rounded-full border border-line px-4 text-sm transition-colors duration-300 hover:bg-fg hover:text-bg"
       >
-        <MoveLeft size={12} /> Back
+        <MoveLeft size={12} class="transition-transform duration-300 group-hover:-translate-x-1" /> Back
       </button>
 
       <!-- Title + description -->
-      <div class="mb-8">
-        <h1 class="text-4xl font-medium mb-4 tracking-[-2px] md:tracking-[-1px]">
-          Landing Pages
+      <div class="mb-10">
+        <h1
+          use:reveal
+          data-reveal
+          style="--d:.05s"
+          class="text-[clamp(2.4rem,7vw,5.5rem)] font-medium leading-none tracking-[-0.05em]"
+        >
+          Landing <span class="text-muted">Pages</span>
         </h1>
-        <p class="text-xl text-[#7a8293] mb-2 tracking-[-.8px] md:tracking-[-.10px]">
+        <p use:reveal data-reveal style="--d:.15s" class="mt-6 text-xl tracking-[-0.02em] text-fg/80">
           Designer & Developer
         </p>
-        <p class="text-lg text-[#7a8293] mb-4 tracking-[-.5px] md:tracking-[-.10px]">
+        <p use:reveal data-reveal style="--d:.2s" class="mt-2 max-w-[560px] text-lg tracking-[-0.01em] text-muted">
           Landing pages for various startups and companies.
         </p>
-        <p class="text-[#7a8293] mb-4 tracking-[-.5px] md:tracking-[-.10px]">
-          <strong>Tools:</strong> Figma, Framer, Webflow
+        <p use:reveal data-reveal style="--d:.25s" class="mt-6 font-mono text-xs uppercase tracking-[0.1em] text-muted">
+          Tools: Figma, Framer, Webflow
         </p>
       </div>
 
-      <hr class="my-[40px] border-[#7a82933b]" />
+      <hr class="my-[40px] border-line" />
 
       <!-- Grid -->
-      <div class="mb-8">
-
-        <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 place-items-center">
-          {#each landingPageProjects as lp (lp.slug)}
-            
-             <a href={lp.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="relative h-[300px] md:h-[400px] w-full shadow-[1px_1px_20px_1px_rgba(0,0,0,0.1)] border-[#fff] rounded-[20px] border-[10px] overflow-hidden bg-[#fff]"
-            >
-              <img
-                srcset={lp.img}
-                alt={lp.title}
-                class="w-full object-cover rounded-[10px] h-[75%]"
-              />
-              <div class="absolute bottom-0 left-0 w-full py-2 px-2 bg-white text-black">
-                <p class="text-sm font-semibold">{lp.title}</p>
-                <p class="text-xs text-[#7a8293]">{lp.shortDescription}</p>
-                <div class="flex flex-wrap gap-1 mt-1">
-                  {#each lp.toolsUsed.split(",") as tool (tool)}
-                    <span class="text-[#000] text-[10px] bg-[#f6f8f7] px-2 py-[2px] rounded-full">
-                      {tool.trim()}
-                    </span>
-                  {/each}
-                </div>
-              </div>
-            </a>
-          {/each}
-        </div>
+      <div class="mb-12 grid w-full grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-20 lg:gap-x-8">
+        {#each landingPageProjects as lp, i (lp.slug)}
+          <Project
+            index={i}
+            href={lp.link}
+            external
+            img={lp.img}
+            title={lp.title}
+            shortDescription={lp.shortDescription}
+            toolsUsed={lp.toolsUsed}
+          />
+        {/each}
       </div>
 
-         <!-- Collapsible images accordion -->
-      <div class="mb-8 rounded-[16px] border border-[#7a82931a] overflow-hidden">
+      <!-- Collapsible images accordion -->
+      <div use:reveal data-reveal class="mb-8 overflow-hidden rounded-2xl border border-line">
         <button
           on:click={() => (allImagesOpen = !allImagesOpen)}
-          class="w-full flex items-center justify-between px-5 py-4 bg-[#f6f8f7] hover:bg-[#eef0ee] transition-colors cursor-pointer text-left"
+          aria-expanded={allImagesOpen}
+          class="flex w-full cursor-pointer items-center justify-between bg-surface px-5 py-4 text-left transition-colors hover:bg-[#292929]"
         >
-          <span class="text-sm font-medium text-[#000]">
+          <span class="text-sm font-medium">
             {allImagesOpen ? 'Hide project images' : 'Click to view project images'}
           </span>
           <span
-            class="text-[#7a8293] text-xs inline-block transition-transform duration-300"
+            class="inline-block text-muted transition-transform duration-500"
             style="transform: rotate({allImagesOpen ? 180 : 0}deg)"
           >
             <ChevronDown />
@@ -109,12 +96,13 @@
         </button>
 
         {#if allImagesOpen}
-          <div class="flex flex-col gap-4 p-4 bg-[#f6f8f7]">
+          <div transition:slide={{ duration: 500 }} class="flex flex-col gap-4 bg-surface p-4">
             {#each allLandingImages as { img, projectTitle }}
-              <div class="bg-white rounded-[10px] shadow-sm overflow-hidden">
+              <div class="overflow-hidden rounded-xl">
                 <img
                   srcset={img}
                   alt="{projectTitle} screenshot"
+                  loading="lazy"
                   class="w-full object-contain"
                 />
               </div>
@@ -123,12 +111,12 @@
         {/if}
       </div>
 
-      <hr class="my-[40px] border-[#7a82933b]" />
+      <hr class="my-[40px] border-line" />
 
       <!-- Description -->
-      <div class="mb-8">
-        <h2 class="text-2xl tracking-[-1px] font-semibold mb-1">Description</h2>
-        <p class="text-[#7a8293] leading-relaxed font-light tracking-[-.2px]">
+      <div use:reveal data-reveal class="mb-24 grid gap-6 md:grid-cols-12">
+        <h2 class="font-mono text-xs uppercase tracking-[0.14em] text-muted md:col-span-3">(Description)</h2>
+        <p class="text-[1.15rem] font-light leading-relaxed tracking-[-0.01em] text-fg/80 md:col-span-8">
           Designed and developed landing pages for various startups and companies, focusing on clear messaging, compelling visuals, and conversion optimization. Each landing page was tailored to the specific brand and target audience, utilizing best practices in UX/UI design to drive engagement and achieve business goals.
         </p>
       </div>
@@ -138,8 +126,9 @@
   <!-- Scroll to top -->
   <button
     on:click={scrollToTop}
-    class="fixed right-4 shadow-xl bottom-4 bg-[#d5d8dd8b] text-black rounded-full p-1 cursor-pointer z-[1000]"
+    aria-label="Scroll to top"
+    class="fixed bottom-4 right-4 z-[40] cursor-pointer rounded-full bg-fg p-2 text-bg shadow-xl transition-transform duration-300 hover:-translate-y-1"
   >
-    <ArrowUp class="cursor-pointer" />
+    <ArrowUp />
   </button>
 </div>
